@@ -170,3 +170,7 @@ cython_debug/
 .ansible/
 
 .collection_root
+
+# Claude Code and Lola
+.claude/
+.lola/
