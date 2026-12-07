@@ -56,4 +56,4 @@ releases:
     fragments:
     - 1.1.1.yml
     - fix-event-query-name.yml
-    release_date: '2026-12-04'
+    release_date: '2026-12-08'
