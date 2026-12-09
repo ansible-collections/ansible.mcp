@@ -4,6 +4,19 @@ Ansible MCP Collection Release Notes
 
 .. contents:: Topics
 
+v1.1.1
+======
+
+Release Summary
+---------------
+
+This patch release includes a critical bugfix for the ``event_query`` extension that resolves an integrity error when storing audit records.
+
+Bugfixes
+--------
+
+- extensions/audit/event_query.yml - Add a top-level ``name`` to every record emitted by the ``run_tool``, ``server_info`` and ``tools_info`` JQ queries. The controller stores each record in the ``main_indirectmanagednodeaudit`` table whose ``name`` column is ``NOT NULL``; records without a top-level ``name`` raised an ``IntegrityError`` that aborted the whole job's ``bulk_create``, silently dropping every indirect-node audit entry for the job (including billable mutating MCP tool calls) while the job still reported success (https://github.com/ansible-collections/ansible.mcp/pull/70).
+
 v1.1.0
 ======
 
